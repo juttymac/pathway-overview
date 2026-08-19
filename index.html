@@ -155,7 +155,16 @@ button{font-family:inherit;}
 .spaces-row > .space-bubble.quiet:first-child{ justify-self:end; }
 .spaces-row > .space-bubble.quiet:last-child{ justify-self:start; }
 @media (max-width:480px){
-  .spaces-row{ display:flex; flex-direction:column; gap:0.5rem; }
+  .spaces-row{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    gap:0.5rem;
+  }
+  .spaces-row > .space-bubble.quiet:first-child{ order:1; }
+  .spaces-row > .space-bubble.quiet:last-child{ order:2; }
+  .spaces-row > .sweet-box-row{ order:3; flex-basis:100%; justify-content:center; }
 }
 .space-bubble{
   border:1.5px solid var(--line);
