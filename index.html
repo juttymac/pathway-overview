@@ -584,7 +584,7 @@ button{font-family:inherit;}
 
   <div class="spaces-box">
     <p class="big-header">Relational Spaces</p>
-    <p class="section-sub"><strong>Where</strong> disciples are most effectively made, matured and mobilized.</p>
+    <p class="section-sub">Five essential spaces <strong>where</strong> disciples are made, matured, and mobilized for Christ's mission.</p>
 
     <div class="spaces-row">
       <button class="space-bubble quiet" data-space="divine">Divine</button>
@@ -600,7 +600,7 @@ button{font-family:inherit;}
 
     <div class="sweet-spot-box">
       <p class="sweet-heading">The Disciple-Making Sweet Spot</p>
-      <p class="sweet-caption">While every space matters, the Sweet Spot highlights the relational spaces where the life of faith in community, personal transformation, and mission thrive.</p>
+      <p class="sweet-caption"><strong>No individual space is more important than another.</strong> However, the Sweet Spot is <strong>where</strong> disciple-making happens in relationships, through our people in the context of everyday life.<br>The <strong>AID</strong> cycle represents <strong>how</strong> they will be equipped to do it.</p>
 
       <div class="aid-intro"><p><strong>How</strong> we <strong>AID</strong> the growth of a disciple</p></div>
 
@@ -700,93 +700,77 @@ button{font-family:inherit;}
 <script>
 /* ============ DATA ============ */
 const SPACES = {
-  divine:   { name:"Divine", tag:"Devotion to God that shapes everything", sweet:false, size:null,
-    def:"This space is the foundation of every space — our personal and transformative communion with God. As we abide in Christ, the Spirit forms us and fuels faithfulness in every other space." },
+  divine:   { name:"Divine", tag:"The center of every space", sweet:false, size:null,
+    def:"Personal and transformative devotion to God that shapes everything. As we abide in Christ, the Spirit forms us and fuels faithfulness everywhere else." },
   gathered: { name:"Gathered", tag:"Worship, learning, vision, and celebration", sweet:false, size:"20+",
-    def:"This is the public space where we gather for worship, learning, and celebration. It includes Sunday gatherings, training events, and larger ministry spaces, regardless of the number present." },
+    def:"The public space — Sunday gatherings, training, and larger ministry spaces, regardless of the number present." },
   intimate: { name:"Intimate", tag:"Fully known and challenged for Christlikeness", sweet:true, size:"2\u20135",
-    def:"A safe space where we are most deeply known, transparent, and lovingly challenged to follow Jesus. It's where we bring sin, suffering, and unbelief into the light so the gospel can transform us, while we celebrate the good work God is doing in each other's lives.",
+    def:"A safe space where we are most deeply known, transparent, and lovingly challenged — where sin, suffering, and unbelief come into the light so the gospel can transform us, as we celebrate God and the work He is doing in our lives.",
     sweetLabel:"Deepest Transformation",
-    sweetNote:"Where formation becomes deep and personal. In a triad, we are fully known, lovingly challenged, and specifically invested in as we pursue transformation in Christ. Here discipleship moves from information to transformation.",
-    withoutIt:"Sin hides, accountability fades, and transformation stalls at surface-level faith." },
+    sweetNote:"Where formation becomes deep and personal — believers investing in two or three others, fully known and lovingly challenged. Ordinary members do this work, and discipleship moves from information to transformation.",
+    withoutIt:"Sin hides, accountability fades, and formation waits on someone paid to do it." },
   family:   { name:"Family", tag:"Spiritual family experiencing the life of faith", sweet:true, size:"8\u201320",
-    def:"This is where believers are more deeply known, cared for, and equipped to practice the one-anothers. Here we share life, carry burdens, pray, serve, and grow together in obedience and Christlikeness.",
+    def:"Where believers are known, cared for, and equipped to practice the one-anothers — sharing life, carrying burdens, praying, serving, and growing in obedience together.",
     sweetLabel:"Life of Faith",
-    sweetNote:"Where faith is lived together as a spiritual family. We practice the one-anothers, let the Word dwell among us richly, pray for one another, and meet tangible needs. This is the primary context in which faith is lived, not merely learned.",
-    withoutIt:"Faith becomes individualistic and consumeristic, and care and growth are increasingly expected from staff rather than shared within the church family." },
+    sweetNote:"Where faith is lived together as a spiritual family — the one-anothers practiced by the family itself, the Word dwelling among us richly, real needs met by the people who see them. Faith is lived here, not merely learned.",
+    withoutIt:"Faith turns individualistic, and care is expected from staff rather than carried by the family." },
   scattered:{ name:"Scattered", tag:"Everyday relationships lived on mission", sweet:true, size:"20\u201370",
-    def:"This is where the church lives out their faith in everyday life \u2014 where they live, work, learn, and play. It's where we seek to embody the gospel, together on mission, in the context of ordinary life.",
+    def:"Where members live, work, learn, and play \u2014 embodying the gospel in the social context of everyday life, with missional intentionality.",
     sweetLabel:"Greatest Access",
-    sweetNote:"Our broadest context for building relationships with people who do not yet know Jesus. It is where we live, work, and play \u2014 meeting people where they are and, as trust grows, inviting them in. This space fuels both missional engagement and the growth of the church.",
-    withoutIt:"The church turns inward, our relationships with people far from Jesus diminish, and the gospel stays \u201Cin here.\u201D" }
+    sweetNote:"Where our people already are \u2014 living, working, learning, and playing among those who do not yet know Jesus. No staff member can go where the church already goes; this is mission carried by members into the ordinary stuff of life.",
+    withoutIt:"The church turns inward, and mission becomes an event we host rather than a life our people live." }
 };
 
 const STAGES = [
   { id:"infant", name:"New Disciple", paren:"Infant",
     def:"Being established in their faith and the family of God.",
     quote:"\u201CI do, you watch.\u201D",
-    posture:"Receiving, belonging, being cared for.",
     goVerb:"Establishing", goTitle:"Observation and Imitation",
-    goDesc:"Establishing a new disciple in their faith through presence, modeling, and guided participation.",
-    learner:"Watch. Be near. Try with help.",
-    leader:"Be present. Model it. Invite alongside.",
-    where:"Beside another believer." },
+    goDesc:"Establishing a new disciple in their faith through presence, modeling, and guided participation." },
   { id:"child", name:"Growing Disciple", paren:"Child",
     def:"Growing up in the essentials of the faith with the help of others.",
     quote:"\u201CYou do, I watch.\u201D",
-    posture:"Learning basics, dependent on others\u2019 guidance.",
     goVerb:"Growing", goTitle:"Participation and Formation",
-    goDesc:"Growing a young disciple through practice, guidance, and increasing personal responsibility.",
-    learner:"Practice with guidance. Take on more.",
-    leader:"Guide. Coach. Give graduated responsibility.",
-    where:"A group or training context with a trusted guide." },
+    goDesc:"Growing a young disciple through practice, guidance, and increasing personal responsibility." },
   { id:"youngadult", name:"Maturing Disciple", paren:"Young Adult",
     def:"Taking ownership of their faith and being equipped for multiplication.",
-    quote:"\u201CYou do, I support.\u201D",
-    posture:"Self-feeding, accepting responsibility.",
+    quote:"\u201CYou do.\u201D",
     goVerb:"Equipping", goTitle:"Ownership and Transformational Practice",
-    goDesc:"Equipping a maturing disciple through challenge, responsibility, and guided leadership of others.",
-    learner:"Own it. Lead some. Be stretched.",
-    leader:"Challenge. Entrust. Mentor toward leadership.",
-    where:"Leading others under a mentor." },
+    goDesc:"Equipping a maturing disciple through challenge, responsibility, and guided leadership of others." },
   { id:"adult", name:"Multiplying Disciple", paren:"Parent",
     def:"Fully grown and able to invest in others.",
     quote:"\u201CYou help others.\u201D",
-    posture:"Reproducing \u2014 making disciples who make disciples.",
     goVerb:"Training", goTitle:"Modeling and Multiplication",
-    goDesc:"Training leaders to make disciples through a life worth imitating and intentional investment in others.",
-    learner:"Reproduce. Invest. Embody.",
-    leader:"Train trainers. Release. Coach reproduction.",
-    where:"Investing in others." }
+    goDesc:"Training leaders to make disciples through a life worth imitating and intentional investment in others." }
 ];
 
 const OUTCOMES = [
   { id:"intimacy", name:"Intimacy With God",
-    def:"A detailed knowledge and understanding of God's heart and activity that comes from pursuing Him as our greatest treasure.",
+    def:"A growing knowledge and experience of God's heart and activity that comes from pursuing Him as our greatest treasure.",
     stages:{ infant:{h:"Articulates a simple understanding of who God is", he:"Expresses a basic desire to know and experience God", ha:"Begins engaging Scripture and prayer with others"},
       child:{h:"Articulates basic truths about God and His Word", he:"Demonstrates a growing desire to know and enjoy God", ha:"Beginning to engage God\u2019s word and prayer on their own"},
       youngadult:{h:"Holds theological clarity of who God is and what He does", he:"Expresses a deepening satisfaction in God as their highest treasure", ha:"Engages God regularly through transformative spiritual practices"},
       adult:{h:"Helps others understand who God is and what He does", he:"Models a life of abiding in God that others can follow", ha:"Equips others to engage scripture, prayer, and confession"} } },
   { id:"fruit", name:"Fruit of the Spirit",
-    def:"The acting presence of the Holy Spirit in the life of the Church that demonstrates the character of God and distinguishes His people from an unbelieving world.",
+    def:"An increasing experience of the Holy Spirit's presence that demonstrates the character of God and distinguishes His people from an unbelieving world.",
     stages:{ infant:{h:"Articulates a basic awareness of the spiritual battle", he:"Expresses their desire for the Holy Spirit\u2019s help to change", ha:"Begins to identify sin and need for grace with help"},
       child:{h:"Shows growing awareness of the spiritual battle", he:"Demonstrates a growing dependence on the Spirit", ha:"Identifies sin and pursues obedience with help from others"},
       youngadult:{h:"Engages the spiritual battle with confidence in the Spirit", he:"Desires to grow in Christlikeness and obedience", ha:"Takes responsibility to fight sin and pursue transformation"},
       adult:{h:"Instructs others in engaging in the spiritual battle", he:"Compels others to identify sin and pursue Christlikeness", ha:"Models ongoing repentance and dependence on the Spirit"} } },
   { id:"grace", name:"Grace Story",
-    def:"Embracing the fullness of the gospel and being transformed by it in such a way that we desire to live out and share God's message with others.",
+    def:"An increasing awareness of the gospel that transforms our lives and compels us to share God's grace with others.",
     stages:{ infant:{h:"Understands the basic message of the gospel", he:"Basic awareness of their new identity in Christ", ha:"Explains the gospel in simple terms"},
       child:{h:"Understands their place in God\u2019s bigger story", he:"Expresses a growing burden for others to know Jesus", ha:"Communicates the gospel with increasing clarity"},
       youngadult:{h:"Grasps how the gospel story shapes their identity", he:"Demonstrates confidence in Christ and their identity", ha:"Models gospel fluency in life and relationships"},
       adult:{h:"Helps others interpret their story in light of the gospel", he:"Helps others embrace their identity in Christ", ha:"Models gospel fluency and equips others in it"} } },
   { id:"mission", name:"Personal Mission",
-    def:"Understanding the mission of God and discovering how He has uniquely gifted me to love and serve His church and the places where I live, work, and play.",
+    def:"A growing understanding of God's mission and how He has uniquely gifted each of us to love and serve His church and the places where we live, work, and play.",
     stages:{ infant:{h:"Basic awareness of their place in God\u2019s family", he:"Receives and responds to care in community", ha:"Is baptized into and served by the family of God"},
       child:{h:"Recognizes everyday life as the context for mission", he:"Desires to live as a committed member of church family", ha:"Discovers and begins using their gifts to serve others"},
       youngadult:{h:"Understands their unique role in God\u2019s purposes", he:"Desires to invest in the lives of others with purpose", ha:"Intentionally serves others in the church and everyday life"},
       adult:{h:"Helps others know their place in God\u2019s redemptive mission", he:"Encourages deeper commitment to the family of God", ha:"Equips others to use their gifts to serve the church and world"} } },
   { id:"stewardship", name:"Stewardship of Life",
-    def:"Faithfully using everything God has entrusted to us to reflect His glory.",
+    def:"An increasing willingness to use everything God has entrusted to us to reflect His glory.",
     stages:{ infant:{h:"Basic awareness of God as their provider", he:"Observes cheerful stewardship in others", ha:"Takes simple steps to steward their life"},
       child:{h:"Understands God\u2019s call to steward all of life", he:"Experiences God as their provider and begins to rely on Him", ha:"Begins prioritizing life around God\u2019s purposes"},
       youngadult:{h:"Convinced all they have is entrusted by God", he:"Joyfully lives with open hands regarding time and resources", ha:"Practices consistent generosity and service"},
@@ -799,20 +783,20 @@ const CATEGORIES = [
   { id:"knowinggod", group:"Word", name:"Knowing God",
     def:"Developing a disciple with a growing understanding of God and His word that shapes how they think, discern, and engage the world." },
   { id:"communion", group:"Way", name:"Communion with God",
-    def:"Cultivating a disciple who abides with God through personal relationship and spiritual practices that transform their heart and lives." },
+    def:"Cultivating a disciple who abides with God through personal relationship and spiritual practices that transform their heart and life." },
   { id:"community", group:"Way", name:"Life in Community",
-    def:"Equipping a disciple to live out their faith in the context of biblical community through relationships, service, and shared mission." },
+    def:"Equipping a disciple to live out their faith in biblical community through relationships, service, and shared mission." },
   { id:"onmission", group:"Way", name:"Life on Mission",
     def:"Mobilizing a disciple to confidently and meaningfully engage in God\u2019s mission by representing the gospel where they live, work, and play." }
 ];
 
 const AID = {
   assess:  { title:"Assess", eyebrow:"Step One", sub:"Outcomes \u2014 qualitative growth",
-    intro:"Before we can help someone take a next step, we look for what\u2019s actually true in their life \u2014 not attendance or activity, but real growth. The five Discipleship Outcomes give us language for what that growth looks like." },
-  identify:{ title:"Identify", eyebrow:"Step Two", sub:"Stages \u2014 current growth stage",
-    intro:"Growth isn\u2019t one fixed label. A person might be maturing in one area while just beginning in another \u2014 so we identify their current stage per outcome, not as an overall grade." },
+    intro:"We utilize our language around the discipleship outcomes to look for what is actually true in a person\u2019s life \u2014 not attendance or activity, but real qualitative growth. The five Discipleship Outcomes give us shared language for it." },
+  identify:{ title:"Identify", eyebrow:"Step Two", sub:"Stage \u2014 current growth stage",
+    intro:"Growth is not one fixed label. A person may be maturing in one area and just beginning in another, so we identify a stage per outcome \u2014 never an overall level of maturity. Each stage helps us understand specifically what type of investment that person needs most." },
   deploy:  { title:"Deploy", eyebrow:"Step Three", sub:"Categories (Tools) \u2014 targeted next steps",
-    intro:"Once we know someone\u2019s stage, we deploy the right practice, relationship, or resource to meet them there. Categories aren\u2019t one-to-one with Outcomes \u2014 one category can shape several outcomes at once, and one outcome can grow through several categories." }
+    intro:"Based on where they need to grow, our people identify the relationships and tools needed for the job. Categories aren\u2019t one-to-one with Outcomes \u2014 one category can shape several outcomes at once, and one outcome can grow through several categories." }
 };
 
 /* ============ PANEL ENGINE ============ */
@@ -867,19 +851,12 @@ function outcomeDetailHtml(o){
 
 function stageDetailHtml(s){
   return `
-    <p class="detail-value" style="margin-top:0.2rem;">${s.def}</p>
-    <p class="panel-quote">${s.quote}</p>
-    <div class="detail-block" style="margin-top:0.4rem;">
-      <div class="detail-label">Posture</div>
-      <p class="detail-value">${s.posture}</p>
-      <div class="detail-label">Growth Objective \u2014 ${s.goVerb}</div>
+    <p class="panel-quote" style="margin-top:0.2rem;">${s.quote}</p>
+    <div class="detail-block">
+      <div class="detail-label">Goal</div>
+      <p class="detail-value">${s.def}</p>
+      <div class="detail-label">Objective \u2014 ${s.goVerb}</div>
       <p class="detail-value"><em>${s.goTitle}.</em> ${s.goDesc}</p>
-      <div class="detail-label">The Learner</div>
-      <p class="detail-value">${s.learner}</p>
-      <div class="detail-label">The Leader</div>
-      <p class="detail-value">${s.leader}</p>
-      <div class="detail-label">Where This Happens</div>
-      <p class="detail-value">${s.where}</p>
     </div>
   `;
 }
